@@ -60,6 +60,7 @@ export const Route = createFileRoute("/sitemap.xml")({
           "/",
           "/doomsday",
           "/collections",
+          "/collections/one-piece",
           "/custom-print",
           "/our-work",
           "/about",

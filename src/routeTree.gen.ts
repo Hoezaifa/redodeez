@@ -34,6 +34,7 @@ import { Route as TrustRouteImport } from './routes/trust'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as CollectionsIndexRouteImport } from './routes/collections.index'
 import { Route as CollectionsSlugRouteImport } from './routes/collections.$slug'
+import { Route as CollectionsOnePieceRouteImport } from './routes/collections.one-piece'
 import { Route as GuidesIndexRouteImport } from './routes/guides.index'
 import { Route as GuidesStreetwearPrintingAndCareRouteImport } from './routes/guides.streetwear-printing-and-care'
 import { Route as GuidesTapestryDecorGuideRouteImport } from './routes/guides.tapestry-decor-guide'
@@ -165,6 +166,11 @@ const CollectionsSlugRoute = CollectionsSlugRouteImport.update({
   path: '/collections/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CollectionsOnePieceRoute = CollectionsOnePieceRouteImport.update({
+  id: '/collections/one-piece',
+  path: '/collections/one-piece',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const GuidesIndexRoute = GuidesIndexRouteImport.update({
   id: '/guides/',
   path: '/guides/',
@@ -213,6 +219,7 @@ export interface FileRoutesByFullPath {
   '/trust': typeof TrustRoute
   '/wishlist': typeof WishlistRoute
   '/collections/$slug': typeof CollectionsSlugRoute
+  '/collections/one-piece': typeof CollectionsOnePieceRoute
   '/guides/streetwear-printing-and-care': typeof GuidesStreetwearPrintingAndCareRoute
   '/guides/tapestry-decor-guide': typeof GuidesTapestryDecorGuideRoute
   '/products/$productId': typeof ProductsProductIdRoute
@@ -244,6 +251,7 @@ export interface FileRoutesByTo {
   '/trust': typeof TrustRoute
   '/wishlist': typeof WishlistRoute
   '/collections/$slug': typeof CollectionsSlugRoute
+  '/collections/one-piece': typeof CollectionsOnePieceRoute
   '/guides/streetwear-printing-and-care': typeof GuidesStreetwearPrintingAndCareRoute
   '/guides/tapestry-decor-guide': typeof GuidesTapestryDecorGuideRoute
   '/products/$productId': typeof ProductsProductIdRoute
@@ -276,6 +284,7 @@ export interface FileRoutesById {
   '/trust': typeof TrustRoute
   '/wishlist': typeof WishlistRoute
   '/collections/$slug': typeof CollectionsSlugRoute
+  '/collections/one-piece': typeof CollectionsOnePieceRoute
   '/guides/streetwear-printing-and-care': typeof GuidesStreetwearPrintingAndCareRoute
   '/guides/tapestry-decor-guide': typeof GuidesTapestryDecorGuideRoute
   '/products/$productId': typeof ProductsProductIdRoute
@@ -309,6 +318,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/wishlist'
     | '/collections/$slug'
+    | '/collections/one-piece'
     | '/guides/streetwear-printing-and-care'
     | '/guides/tapestry-decor-guide'
     | '/products/$productId'
@@ -340,6 +350,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/wishlist'
     | '/collections/$slug'
+    | '/collections/one-piece'
     | '/guides/streetwear-printing-and-care'
     | '/guides/tapestry-decor-guide'
     | '/products/$productId'
@@ -371,6 +382,7 @@ export interface FileRouteTypes {
     | '/trust'
     | '/wishlist'
     | '/collections/$slug'
+    | '/collections/one-piece'
     | '/guides/streetwear-printing-and-care'
     | '/guides/tapestry-decor-guide'
     | '/products/$productId'
@@ -403,6 +415,7 @@ export interface RootRouteChildren {
   TrustRoute: typeof TrustRoute
   WishlistRoute: typeof WishlistRoute
   CollectionsSlugRoute: typeof CollectionsSlugRoute
+  CollectionsOnePieceRoute: typeof CollectionsOnePieceRoute
   GuidesStreetwearPrintingAndCareRoute: typeof GuidesStreetwearPrintingAndCareRoute
   GuidesTapestryDecorGuideRoute: typeof GuidesTapestryDecorGuideRoute
   ProductsProductIdRoute: typeof ProductsProductIdRoute
@@ -587,6 +600,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsSlugRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/collections/one-piece': {
+      id: '/collections/one-piece'
+      path: '/collections/one-piece'
+      fullPath: '/collections/one-piece'
+      preLoaderRoute: typeof CollectionsOnePieceRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/guides/': {
       id: '/guides/'
       path: '/guides'
@@ -643,6 +663,7 @@ const rootRouteChildren: RootRouteChildren = {
   TrustRoute: TrustRoute,
   WishlistRoute: WishlistRoute,
   CollectionsSlugRoute: CollectionsSlugRoute,
+  CollectionsOnePieceRoute: CollectionsOnePieceRoute,
   GuidesStreetwearPrintingAndCareRoute: GuidesStreetwearPrintingAndCareRoute,
   GuidesTapestryDecorGuideRoute: GuidesTapestryDecorGuideRoute,
   ProductsProductIdRoute: ProductsProductIdRoute,

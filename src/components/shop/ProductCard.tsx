@@ -11,11 +11,13 @@ export function ProductCard({
   index = 0,
   isComingSoon = false,
   imageAspect = "portrait",
+  showAvailability = false,
 }: {
   product: Product;
   index?: number;
   isComingSoon?: boolean;
   imageAspect?: "portrait" | "square";
+  showAvailability?: boolean;
 }) {
   const { add, wishlist, toggleWish } = useCart();
   const wished = wishlist.includes(product.id);
@@ -131,9 +133,16 @@ export function ProductCard({
       {/* Details Container Bottom — Compact on mobile so product image dominates */}
       <div className="flex flex-col gap-0 sm:gap-0.5 px-2 py-1.5 sm:px-3 sm:py-2.5 bg-[#0a0a0c] border-t border-neutral-800/80 text-left flex-1 justify-between">
         <div className="flex flex-col gap-0.5">
-          <p className="label-mono text-[8.5px] sm:text-[10px] font-extrabold text-primary uppercase tracking-wider sm:tracking-widest leading-none">
-            {subcategoryLabel}
-          </p>
+          <div className="flex items-center justify-between gap-2">
+            <p className="label-mono text-[8.5px] sm:text-[10px] font-extrabold text-primary uppercase tracking-wider sm:tracking-widest leading-none">
+              {subcategoryLabel}
+            </p>
+            {showAvailability && !isComingSoon && (
+              <span className="label-mono text-[8px] sm:text-[9.5px] font-bold text-emerald-400 uppercase tracking-wider leading-none shrink-0">
+                In Stock
+              </span>
+            )}
+          </div>
 
           <Link
             to="/products/$productId"

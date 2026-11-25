@@ -111,6 +111,10 @@ const COLLECTION_TITLES: Record<string, { title: string; desc: string }> = {
     title: "Street Aesthetic Graphic T-Shirts in Pakistan | Deez Prints",
     desc: "Urban streetwear graphic t-shirts and drop-shoulder silhouettes. Contemporary street typography and bold back-graphic prints.",
   },
+  "one-piece": {
+    title: "One Piece Collection — Drop Shoulder & Acid Wash Tees in Pakistan | Deez Prints",
+    desc: "Shop the One Piece Collection at Deez Prints: Luffy Gear 5, Straw Hat, Freedom, Zoro Ronin & Bushido, and Fire Fist Ace in Drop Shoulder and Acid Wash tees. Printed in Karachi, delivered nationwide.",
+  },
 };
 
 /** Collection Route SEO Metadata */

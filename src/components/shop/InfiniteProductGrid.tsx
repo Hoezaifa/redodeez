@@ -23,11 +23,14 @@ interface InfiniteProductGridProps {
   paginationBasePath?: string;
   /** Deprecated legacy prop retained for interface compatibility */
   resetKey?: string;
+  /** Whether to show an explicit availability badge on cards */
+  showAvailability?: boolean;
 }
 
 export function InfiniteProductGrid({
   products,
   isComingSoon = false,
+  showAvailability = false,
 }: InfiniteProductGridProps) {
   return (
     <>
@@ -39,6 +42,7 @@ export function InfiniteProductGrid({
             product={p}
             index={i}
             isComingSoon={isComingSoon}
+            showAvailability={showAvailability}
           />
         ))}
       </div>
