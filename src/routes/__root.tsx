@@ -19,6 +19,7 @@ import { Header } from "@/components/site/Header";
 import { Footer } from "@/components/site/Footer";
 import { CartDrawer } from "@/components/site/CartDrawer";
 import { DoomDropCoupon } from "@/components/site/DoomDropCoupon";
+import { DoomsdayCollectionPopup } from "@/components/hero/DoomsdayCollectionPopup";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { organizationSchema, websiteSchema } from "@/lib/structuredData";
 
@@ -259,6 +260,7 @@ function RootComponent() {
         {!isAdmin && <Footer />}
         {!isAdmin && <CartDrawer />}
         {!isAdmin && <DoomDropCoupon />}
+        {!isAdmin && <DoomsdayCollectionPopup />}
       </CartProvider>
     </QueryClientProvider>
   );
