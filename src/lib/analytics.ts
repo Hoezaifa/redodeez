@@ -224,11 +224,18 @@ export const trackEvent = {
       search_term: searchTerm,
       results_count: resultsCount,
     });
+    sendMetaEvent("Search", {
+      search_string: searchTerm,
+    });
   },
 
   customPrintStarted: (productType: string) => {
     sendEvent("custom_print_started", {
       product_type: productType,
+    });
+    sendMetaEvent("CustomizeProduct", {
+      content_name: productType,
+      content_category: "custom_print",
     });
   },
 
@@ -241,6 +248,9 @@ export const trackEvent = {
   whatsappClick: (context: string) => {
     sendEvent("whatsapp_click", {
       click_location: context,
+    });
+    sendMetaEvent("Contact", {
+      content_name: context,
     });
   },
 };
