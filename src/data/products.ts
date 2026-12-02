@@ -5905,7 +5905,7 @@ export const products: Product[] = [
     title: "Cyclops x Doomsday Optic Blast Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features a comic illustration of Cyclops kneeling in his blue-and-yellow X-Men suit firing a towering crimson optic blast beside a glowing X crest on the back, paired with a distressed yellow-and-red X chest emblem.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -5997,7 +5997,7 @@ export const products: Product[] = [
     title: "Cyclops To Me My X-Men Doomsday Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features bold distressed yellow TO ME, MY X-MEN typography with electric blue energy streaks across the back, paired with a compact chest illustration of Cyclops unleashing a vertical crimson optic blast.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6089,7 +6089,7 @@ export const products: Product[] = [
     title: "Doctor Doom Ascension Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features a painterly side-profile of Doctor Doom looking upward in a tattered emerald hood with gold clasp dissolving into paint splatters on the back, paired with the metallic silver-and-green AVENGERS DOOMSDAY chest logo.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6181,7 +6181,7 @@ export const products: Product[] = [
     title: "Doctor Doom Visage Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features a distressed monochrome Doctor Doom iron mask with neon-green flame eyes, vertical nose-bridge script, and gothic DOCTOR DOOM forehead lettering on the back, balanced by a green horned emblem on the chest.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6227,7 +6227,7 @@ export const products: Product[] = [
     title: "Doctor Doom Throne Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features Doctor Doom seated on a carved stone throne above skulls in a bright green cloak holding glowing blue energy beside DR. DOOM serif text on the back, balanced by a green horned emblem on the chest.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6296,7 +6296,7 @@ export const products: Product[] = [
     title: "Avengers Doomsday Doctor Doom Face Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features a distressed split-face back graphic merging Doctor Doom's riveted iron mask with a bruised human face inside a sketched green hood, paired with the metallic silver-and-green AVENGERS DOOMSDAY chest logo.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6342,7 +6342,7 @@ export const products: Product[] = [
     title: "Doctor Doom Avengers Doomsday Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features an armored, green-hooded Doctor Doom with arms crossed before oversized white DOOMSDAY lettering on the back, paired with a split-portrait chest panel reading HELL ANSWERS TO ME / FOR I AM DOOM.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6388,7 +6388,7 @@ export const products: Product[] = [
     title: "Doctor Doom Iron Mask Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features high-contrast black-and-white ink artwork of Doctor Doom's iron mask framed in a deep emerald hood beneath giant white DOOM lettering on the back, anchored by a sharp white DR. DOOM chest wordmark.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
@@ -6434,7 +6434,7 @@ export const products: Product[] = [
     title: "Doctor Doom Latverian Ruler Acid Wash Hoodie",
     description:
       "Part of the Avengers: Doomsday drop, this charcoal vintage acid-wash fleece hoodie features classic comic-ink linework of Doctor Doom standing with armored gauntlets crossed in a deep green cloak beneath serif white DOCTOR DOOM lettering on the back, mirrored by a matching chest wordmark.",
-    price: 3000,
+    price: 3200,
     category: "hoodies",
     subcategory: "acid-wash-hoodies",
     images: [
