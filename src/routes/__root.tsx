@@ -173,7 +173,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', '2413761612783602');
+fbq('init', '238182522678448');
 fbq('track', 'PageView');`,
       },
     ],
@@ -198,7 +198,7 @@ function RootShell({ children }: { children: ReactNode }) {
             height="1"
             width="1"
             style={{ display: "none" }}
-            src="https://www.facebook.com/tr?id=2413761612783602&ev=PageView&noscript=1"
+            src="https://www.facebook.com/tr?id=238182522678448&ev=PageView&noscript=1"
             alt=""
           />
         </noscript>

@@ -1305,7 +1305,7 @@ function Checkout() {
                         </div>
                         <div>
                           <div className="flex items-center gap-2">
-                            <span className="font-bold text-sm text-white block">Cash on Delivery</span>
+                            <span className="font-bold text-sm text-white block">Rs. 300 Advance, Rest on Delivery</span>
                             {deliveryLocation === "karachi" && (
                               <span className="text-[10px] font-mono px-1.5 py-0.2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded font-semibold">
                                 Karachi only
