@@ -147,7 +147,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     ],
     scripts: [
       {
-        src: "https://www.googletagmanager.com/gtag/js?id=G-T9ZGB9XLM0",
+        src: "https://www.googletagmanager.com/gtm.js?id=GTM-WBDL2VGW",
         async: true,
       },
       {
