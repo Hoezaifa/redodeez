@@ -11,6 +11,7 @@ import {
   toAbsoluteImageUrl,
   toOgImageUrl,
   ACID_WASH_SIZES,
+  ACID_WASH_HOODIE_SIZES,
   ACID_WASH_COLORS,
   HOODIE_SIZES,
   REGULAR_TEE_SIZES,
@@ -191,6 +192,7 @@ function ProductPage() {
   }, [product.id]);
 
   const isTapestry = product.subcategory === "tapestries" || product.subcategory === "flags" || product.category === "tapestries";
+  const isAcidWashHoodie = product.subcategory === "acid-wash-hoodies";
   const isAcidWash =
     product.subcategory === "acid-wash" ||
     product.title.toLowerCase().includes("acid wash");
@@ -225,6 +227,8 @@ function ProductPage() {
   // Sizes are always enforced by category — no per-product overrides for apparel
   const availableSizes = isTapestry
     ? product.sizes || ['Small (50 x 30)', 'Large (70 x 50)']
+    : isAcidWashHoodie
+    ? [...ACID_WASH_HOODIE_SIZES]
     : isAcidWash
     ? [...ACID_WASH_SIZES]
     : product.subcategory === "hoodies"
@@ -286,7 +290,23 @@ function ProductPage() {
     return availableColors[0];
   })();
 
-  const [size, setSize] = useState<string>(isTapestry ? (product.sizes?.[0] || 'Small (50 x 30)') : "");
+  const [size, setSize] = useState<string>(
+    isTapestry
+      ? (product.sizes?.[0] || 'Small (50 x 30)')
+      : availableSizes.length === 1
+      ? availableSizes[0]
+      : ""
+  );
+
+  useEffect(() => {
+    setSize(
+      isTapestry
+        ? (product.sizes?.[0] || 'Small (50 x 30)')
+        : availableSizes.length === 1
+        ? availableSizes[0]
+        : ""
+    );
+  }, [product.id]);
   const [selectedColor, setSelectedColor] = useState<string>(initialColor);
   const [qty, setQty] = useState(1);
   const [active, setActive] = useState(0);

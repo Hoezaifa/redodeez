@@ -235,7 +235,7 @@ export function getProductSeoData(product: Product): NormalizedProductSeo {
     material = "Acid Wash Cotton Fleece";
     printMethod = "Direct-to-Film (DTF)";
     productType = "Apparel > Outerwear > Acid Wash Streetwear Hoodies";
-    defaultSizes = ["S", "M", "L"];
+    defaultSizes = ["M"];
   } else if (product.category === "hoodies") {
     fit = "hoodie";
     gsm = "";

@@ -33,7 +33,7 @@ export function SizeChart({
     : REGULAR_TEE_SIZE_CHART;
 
   const title = isAcidWashHoodie
-    ? "Acid Wash Hoodie Size Chart (S, M, L Only)"
+    ? "Acid Wash Hoodie Size Chart (M Only Available)"
     : isHoodie
     ? "Hoodie Size Chart"
     : isAcidWash
@@ -79,7 +79,7 @@ export function SizeChart({
       {(isAcidWashHoodie || isAcidWash) && (
         <p className="mt-2.5 text-[11px] text-muted-foreground label-mono border-t border-border/40 pt-2">
           {isAcidWashHoodie
-            ? "* Acid Wash hoodies are produced in S, M, and L sizes only."
+            ? "* Currently available in Medium (M) size only."
             : "* Acid Wash vintage tees are produced in S, M, and L sizes only."}
         </p>
       )}

@@ -47,9 +47,10 @@ export const Route = createFileRoute("/products-feed.xml")({
           else if (imgLower.includes(".webp")) imgMime = "image/webp";
 
           const isApparel = p.category === "t-shirts" || p.category === "hoodies" || p.category === "jerseys";
+          const isAcidWashHoodie = p.subcategory === "acid-wash-hoodies";
           const isAcidWash = p.subcategory === "acid-wash" || p.title.toLowerCase().includes("acid wash");
           const isDropShoulder = p.subcategory === "drop-shoulder" || p.title.toLowerCase().includes("drop shoulder");
-          const feedSize = isAcidWash ? "S, M, L" : isDropShoulder ? "S, M, L, XL" : "S, M, L, XL, XXL";
+          const feedSize = isAcidWashHoodie ? "M" : isAcidWash ? "S, M, L" : isDropShoulder ? "S, M, L, XL" : "S, M, L, XL, XXL";
 
           return [
             `    <item>`,

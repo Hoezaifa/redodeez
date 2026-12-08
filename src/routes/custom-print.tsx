@@ -119,7 +119,7 @@ const dropShoulderSizes = ["S", "M", "L", "XL"];
 const regularSizes = ["S", "M", "L", "XL", "XXL"];
 const acidWashSizes = ["S", "M", "L"];
 const regularHoodieSizes = ["S", "M", "L", "XL"];
-const acidWashHoodieSizes = ["S", "M", "L"];
+const acidWashHoodieSizes = ["M"];
 const sweatshirtSizes = ["S", "M", "L", "XL"];
 const tapestrySizes = ["Small (50 x 30)", "Large (70 x 50)"];
 
@@ -821,11 +821,13 @@ function CustomPrint() {
             {isClothing ? (
               <div
                 className={`grid gap-2 ${
-                  availableClothingSizes.length === 3
+                  availableClothingSizes.length === 1
                     ? "grid-cols-3"
-                    : availableClothingSizes.length === 4
-                      ? "grid-cols-4"
-                      : "grid-cols-5"
+                    : availableClothingSizes.length === 3
+                      ? "grid-cols-3"
+                      : availableClothingSizes.length === 4
+                        ? "grid-cols-4"
+                        : "grid-cols-5"
                 }`}
               >
                 {availableClothingSizes.map((s) => {

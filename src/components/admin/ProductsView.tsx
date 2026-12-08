@@ -459,9 +459,12 @@ function ProductEditModal({
   const [title, setTitle] = useState(product.title);
   const [price, setPrice] = useState<number | string>(product.price);
   const [description, setDescription] = useState(product.description || "");
+  const isAcidWashHoodie = product.subcategory === "acid-wash-hoodies";
   const isAcidWash = product.subcategory === "acid-wash" || product.title.toLowerCase().includes("acid wash");
   const isDropShoulder = product.subcategory === "drop-shoulder" || product.title.toLowerCase().includes("drop shoulder");
-  const defaultSizes = isAcidWash
+  const defaultSizes = isAcidWashHoodie
+    ? ["M"]
+    : isAcidWash
     ? ["S", "M", "L"]
     : isDropShoulder
     ? ["S", "M", "L", "XL"]

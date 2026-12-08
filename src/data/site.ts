@@ -424,6 +424,7 @@ export const ACID_WASH_SIZE_CHART = [
   { size: "Large", chest: '24"', length: '30"' },
 ] as const;
 
+export const ACID_WASH_HOODIE_SIZES = ["M"] as const;
 export const ACID_WASH_HOODIE_SIZE_CHART = [
   { size: "Small", chest: '22"', length: '27"' },
   { size: "Medium", chest: '23"', length: '27.5"' },
