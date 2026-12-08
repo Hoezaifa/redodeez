@@ -17,7 +17,7 @@ import {
   PROMO_FIRSTDROP,
   PROMO_WELCOMEDEEZ,
 } from "@/lib/promo";
-import { products } from "@/data/products";
+import { products, isStorefrontVisibleProduct } from "@/data/products";
 import { ProductCard } from "@/components/shop/ProductCard";
 
 export const Route = createFileRoute("/checkout")({
@@ -581,7 +581,7 @@ function Checkout() {
   /* ── ORDER SUCCESS / STEP 3 RECEIPT ── */
   if (placed && completedOrder) {
     const suggested = products
-      .filter((p) => p.images.length > 0)
+      .filter((p) => isStorefrontVisibleProduct(p) && p.images.length > 0)
       .sort(() => Math.random() - 0.5)
       .slice(0, 4);
 

@@ -5,7 +5,7 @@ import { useMemo } from "react";
 import { useCart } from "@/lib/cart";
 import { formatPrice } from "@/lib/format";
 import { site } from "@/data/site";
-import { products } from "@/data/products";
+import { products, isStorefrontVisibleProduct } from "@/data/products";
 import { calculateShipping } from "@/lib/shipping";
 
 export function CartDrawer() {
@@ -15,7 +15,7 @@ export function CartDrawer() {
   const suggestions = useMemo(() => {
     const cartIds = new Set(lines.map((l) => l.productId));
     return products
-      .filter((p) => p.images.length > 0 && !cartIds.has(p.id))
+      .filter((p) => isStorefrontVisibleProduct(p) && p.images.length > 0 && !cartIds.has(p.id))
       .sort(() => Math.random() - 0.5)
       .slice(0, 3);
   }, [lines]);

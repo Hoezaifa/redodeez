@@ -6531,6 +6531,99 @@ export const VISIBLE_SUBCATEGORIES: ReadonlySet<string> = new Set([
   "mugs",
 ]);
 
+/**
+ * Product slugs temporarily hidden from storefront discovery surfaces
+ * (homepage, collections, carousels, search, recommendations) based strictly
+ * on GA4 page views (Nov 8 – Dec 7, 2026). DOOMSDAY products are excluded.
+ * Direct product URLs and sitemap entries remain intact.
+ *
+ * To restore a product, remove its slug from this set.
+ * To restore all products, clear this set.
+ */
+export const TEMPORARILY_HIDDEN_PRODUCT_IDS: ReadonlySet<string> = new Set([
+  // 0 GA4 views
+  "dp-drop-shoulder-madara",
+  // 1 GA4 view
+  "dp-acid-wash-batman",
+  "dp-acid-wash-berserk",
+  "dp-acid-wash-berserk-2",
+  "dp-acid-wash-chainsaw-2",
+  "dp-acid-wash-dbz-4",
+  "dp-acid-wash-dbz-5",
+  "dp-acid-wash-dbz-6",
+  "dp-acid-wash-divine",
+  "dp-acid-wash-evil",
+  "dp-acid-wash-hellstar",
+  "dp-acid-wash-luffy-3",
+  "dp-acid-wash-metallica",
+  "dp-acid-wash-naruto-4",
+  "dp-acid-wash-peter",
+  "dp-acid-wash-punisher-distressed",
+  "dp-acid-wash-ruinborn-requiem",
+  "dp-acid-wash-sakuna",
+  "dp-acid-wash-solo-2",
+  "dp-acid-wash-supra",
+  "dp-acid-wash-travis-scott-highest-in-the-room",
+  "dp-acid-wash-utopia-skeleton",
+  "dp-acid-wash-venom-demon-inside",
+  "dp-drop-shoulder-aizen",
+  "dp-drop-shoulder-batman-grye",
+  "dp-drop-shoulder-chainsaw-1",
+  "dp-drop-shoulder-chainsaw-2",
+  "dp-drop-shoulder-conquer",
+  "dp-drop-shoulder-dbz-2",
+  "dp-drop-shoulder-dbz-3",
+  "dp-drop-shoulder-dbz-5",
+  "dp-drop-shoulder-divine",
+  "dp-drop-shoulder-evil",
+  "dp-drop-shoulder-eye",
+  "dp-drop-shoulder-hellstar",
+  "dp-drop-shoulder-itachi",
+  "dp-drop-shoulder-naruto-3",
+  "dp-drop-shoulder-naruto-5",
+  "dp-drop-shoulder-no-friends",
+  "dp-drop-shoulder-punish",
+  "dp-drop-shoulder-punisher-distressed",
+  "dp-drop-shoulder-solo-1",
+  "dp-drop-shoulder-supra",
+  "dp-drop-shoulder-the-odyssey",
+  "dp-drop-shoulder-venom-demon-inside",
+  "dp-drop-shoulder-venom-symbiote",
+  "dp-drop-shoulder-wired-different",
+  "dp-regular-anime1",
+  "dp-regular-berserk-2",
+  "dp-regular-bleach",
+  "dp-regular-chainsaw-1",
+  "dp-regular-dbz-5",
+  "dp-regular-dbz-8",
+  "dp-regular-kaijin",
+  "dp-regular-look-mom-i-can-fly",
+  "dp-regular-naruto-1",
+  "dp-regular-naruto-2",
+  "dp-regular-odyssey-spartan",
+  "dp-regular-speed",
+  "dp-regular-uchiha-5",
+  "dp-regular-zoro-2",
+  "mug-white",
+  "tapestry-goku-manga-collage-tapestry",
+  "tapestry-goku-super-saiyan-tapestry",
+  "tapestry-madara-uchiha-sharingan-tapestry",
+]);
+
+export function isProductTemporarilyHidden(
+  p?: { id?: string } | null,
+): boolean {
+  return Boolean(p?.id && TEMPORARILY_HIDDEN_PRODUCT_IDS.has(p.id));
+}
+
+export function isStorefrontVisibleProduct(
+  p?: { id?: string; subcategory?: string; retired?: boolean } | null,
+): boolean {
+  if (!p || p.retired) return false;
+  if (!p.subcategory || !VISIBLE_SUBCATEGORIES.has(p.subcategory)) return false;
+  return !isProductTemporarilyHidden(p);
+}
+
 export function isMugProduct(
   p?: { id?: string; category?: string; subcategory?: string; title?: string } | null,
 ): boolean {
@@ -6543,10 +6636,15 @@ export function isMugProduct(
   );
 }
 
-export async function getProducts(): Promise<Product[]> {
+export async function getProducts(options?: { includeHidden?: boolean }): Promise<Product[]> {
   const overrides = await fetchProductOverrides();
   const all = mergeOverrides(products, overrides);
-  return all.filter((p) => !p.retired && VISIBLE_SUBCATEGORIES.has(p.subcategory));
+  return all.filter(
+    (p) =>
+      !(p as Product & { retired?: boolean }).retired &&
+      VISIBLE_SUBCATEGORIES.has(p.subcategory) &&
+      (options?.includeHidden || !TEMPORARILY_HIDDEN_PRODUCT_IDS.has(p.id)),
+  );
 }
 
 export type ProductWithTimestamp = Product & {

@@ -2,7 +2,7 @@ import { useState, useEffect, useRef, useMemo } from "react";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { Search, X, ArrowRight, Tag } from "lucide-react";
-import { products, type Product } from "@/data/products";
+import { products, isStorefrontVisibleProduct, type Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
 import { trackEvent } from "@/lib/analytics";
 
@@ -97,6 +97,7 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
 
     return products
       .filter((p) => {
+        if (!isStorefrontVisibleProduct(p)) return false;
         const titleL = p.title.toLowerCase();
         const catL = p.category.toLowerCase();
         const subcatL = p.subcategory.toLowerCase();

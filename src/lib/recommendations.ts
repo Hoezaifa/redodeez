@@ -1,4 +1,4 @@
-import type { Product } from "@/data/products";
+import { isProductTemporarilyHidden, type Product } from "@/data/products";
 
 export function deriveDesignKey(p: Product): string {
   return p.id
@@ -129,7 +129,13 @@ export function getRelatedProducts(product: Product, allProducts: Product[], lim
   const currentEntity = getEntityInfo(product);
 
   const candidates = allProducts.filter((p) => {
-    if (p.id === product.id || (p as any).retired || !p.images || p.images.length === 0) return false;
+    if (
+      p.id === product.id ||
+      (p as any).retired ||
+      isProductTemporarilyHidden(p) ||
+      !p.images ||
+      p.images.length === 0
+    ) return false;
     if (isTapestry) return p.subcategory === "tapestries" || p.subcategory === "flags";
     if (isMug) return p.category === "accessories" || p.subcategory === "mugs";
     return p.category === "t-shirts" || p.category === "hoodies";

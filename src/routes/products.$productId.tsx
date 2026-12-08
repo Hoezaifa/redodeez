@@ -2,7 +2,7 @@ import { createFileRoute, Link, useNavigate, notFound, redirect } from "@tanstac
 import { useState, useEffect } from "react";
 import { trackEvent } from "@/lib/analytics";
 import { motion, AnimatePresence } from "motion/react";
-import { getProducts, type Product } from "@/data/products";
+import { getProducts, isProductTemporarilyHidden, type Product } from "@/data/products";
 import {
   site,
   sizes as ALL_SIZES,
@@ -127,9 +127,10 @@ export const Route = createFileRoute("/products/$productId")({
         statusCode: 301,
       });
     }
-    const allProducts = await getProducts();
-    const product = allProducts.find((p) => p.id === params.productId);
+    const catalogProducts = await getProducts({ includeHidden: true });
+    const product = catalogProducts.find((p) => p.id === params.productId);
     if (!product) throw notFound();
+    const allProducts = catalogProducts.filter((p) => !isProductTemporarilyHidden(p));
     return { product, allProducts };
   },
   head: ({ loaderData }) => {
