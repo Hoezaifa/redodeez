@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 import {
   Truck,
   Users,
@@ -553,11 +554,13 @@ function TrustPage() {
               <Reveal key={photo.src} delay={i * 0.04} y={16}>
                 <div className="group relative aspect-[3/4] overflow-hidden border border-white/[0.08] bg-zinc-950">
                   <img
-                    src={photo.src}
+                    src={getOptimizedCloudinaryUrl(photo.src, "card")}
                     alt={photo.title}
                     className="w-full h-full object-cover filter contrast-105 transition-transform duration-500 group-hover:scale-105"
                     width={400}
                     height={533}
+                    loading="lazy"
+                    decoding="async"
                     loading="lazy"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-3">

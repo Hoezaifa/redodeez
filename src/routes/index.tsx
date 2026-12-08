@@ -13,6 +13,7 @@ import { MagneticButton } from "@/components/motion/MagneticButton";
 import { AestheticCollections } from "@/components/home/AestheticCollections";
 import { CustomPrintSection } from "@/components/home/CustomPrintSection";
 import { CampaignCarousel } from "@/components/home/CampaignCarousel";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 export const Route = createFileRoute("/")({"loader": async () => {
     const allProducts = await getProducts();
@@ -205,9 +206,10 @@ function Home() {
               className="group relative aspect-square overflow-hidden bg-surface"
             >
               <img
-                src={item.image}
+                src={getOptimizedCloudinaryUrl(item.image, "card")}
                 alt={item.title}
                 loading="lazy"
+                decoding="async"
                 className="h-full w-full object-cover img-zoom"
               />
               <span className="absolute inset-0 grid place-items-center bg-background/60 opacity-0 transition-opacity duration-500 group-hover:opacity-100 pointer-events-none">

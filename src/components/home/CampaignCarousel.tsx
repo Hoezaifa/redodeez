@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion, AnimatePresence } from "motion/react";
 import { cn } from "@/lib/utils";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 export interface CampaignSlide {
   id: string;
@@ -110,9 +111,10 @@ export function CampaignCarousel() {
               {/* Image Container: full-bleed on mobile, left half on desktop */}
               <div className="absolute inset-0 md:relative md:w-1/2 md:h-full overflow-hidden bg-black">
                 <img
-                  src={slide.image}
+                  src={getOptimizedCloudinaryUrl(slide.image, "detail")}
                   alt={slide.title2}
                   loading="lazy"
+                  decoding="async"
                   className={cn(
                     "absolute inset-0 h-full w-full object-cover",
                     slide.imagePosition || "object-top md:object-[center_15%]"

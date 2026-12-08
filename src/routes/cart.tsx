@@ -5,6 +5,7 @@ import { formatPrice } from "@/lib/format";
 import { site } from "@/data/site";
 import { calculateShipping } from "@/lib/shipping";
 import { SectionHeading } from "@/components/shop/ProductRow";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 export const Route = createFileRoute("/cart")({
   head: () => ({
@@ -50,7 +51,15 @@ function CartPage() {
             {lines.map((l) => (
               <div key={l.id} className="flex gap-5 border-b border-border py-6">
                 <div className="h-36 w-28 shrink-0 overflow-hidden bg-surface">
-                  {l.image && <img src={l.image} alt="" className="h-full w-full object-cover" />}
+                  {l.image && (
+                    <img
+                      src={getOptimizedCloudinaryUrl(l.image, "card")}
+                      alt=""
+                      loading="lazy"
+                      decoding="async"
+                      className="h-full w-full object-cover"
+                    />
+                  )}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
                   <div className="grid grid-cols-[minmax(0,1fr)_auto] gap-4">

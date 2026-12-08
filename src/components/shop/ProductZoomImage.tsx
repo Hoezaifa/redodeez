@@ -2,6 +2,7 @@ import { useState, useRef } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Maximize2, Minimize2, ChevronLeft, ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 interface ProductZoomImageProps {
   images: string[];
@@ -94,7 +95,7 @@ export function ProductZoomImage({
       <AnimatePresence mode="wait">
         <motion.img
           key={currentSrc}
-          src={currentSrc}
+          src={isZoomed ? currentSrc : getOptimizedCloudinaryUrl(currentSrc, "detail")}
           alt={alt}
           initial={{ opacity: 0, scale: 1 }}
           animate={{

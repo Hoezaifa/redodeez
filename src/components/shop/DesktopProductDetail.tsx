@@ -19,6 +19,7 @@ import {
   MapPin,
 } from "lucide-react";
 import { cn, getProductImageAlt } from "@/lib/utils";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 import type { Product } from "@/data/products";
 import { site } from "@/data/site";
 import { formatPrice } from "@/lib/format";
@@ -329,7 +330,7 @@ export function DesktopProductDetail({
           <AnimatePresence mode="wait" initial={false}>
             <motion.img
               key={currentSrc}
-              src={currentSrc}
+              src={isZoomed ? currentSrc : getOptimizedCloudinaryUrl(currentSrc, "detail")}
               alt={getProductImageAlt(product, currentSrc, carouselIdx, totalImages)}
               initial={false}
               animate={{
@@ -429,8 +430,12 @@ export function DesktopProductDetail({
                     )}
                   >
                     <img
-                      src={img}
+                      src={getOptimizedCloudinaryUrl(img, "thumbnail")}
                       alt={getProductImageAlt(product, img, originalIdx, totalImages)}
+                      width={64}
+                      height={64}
+                      loading="lazy"
+                      decoding="async"
                       className="w-full h-full object-cover"
                     />
                   </button>

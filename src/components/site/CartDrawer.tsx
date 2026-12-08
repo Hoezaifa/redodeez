@@ -7,6 +7,7 @@ import { formatPrice } from "@/lib/format";
 import { site } from "@/data/site";
 import { products, isStorefrontVisibleProduct } from "@/data/products";
 import { calculateShipping } from "@/lib/shipping";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 export function CartDrawer() {
   const { drawerOpen, setDrawerOpen, lines, setQty, remove, add, subtotal, discount, discountLabel } = useCart();
@@ -103,7 +104,13 @@ export function CartDrawer() {
                     <div key={l.id} className="flex gap-4 border-b border-border p-5">
                       <div className="h-28 w-22 shrink-0 overflow-hidden bg-elevated">
                         {l.image && (
-                          <img src={l.image} alt={l.title} className="h-full w-full object-cover" />
+                          <img
+                            src={getOptimizedCloudinaryUrl(l.image, "card")}
+                            alt={l.title}
+                            loading="lazy"
+                            decoding="async"
+                            className="h-full w-full object-cover"
+                          />
                         )}
                       </div>
                       <div className="flex min-w-0 flex-1 flex-col">
@@ -175,9 +182,10 @@ export function CartDrawer() {
                               className="aspect-[4/5] overflow-hidden bg-elevated"
                             >
                               <img
-                                src={p.images[0]}
+                                src={getOptimizedCloudinaryUrl(p.images[0], "card")}
                                 alt={p.title}
                                 loading="lazy"
+                                decoding="async"
                                 className="h-full w-full object-cover img-zoom"
                               />
                             </Link>

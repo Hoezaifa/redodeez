@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "@tanstack/react-router";
 import { motion } from "motion/react";
 import { Heart, ShoppingCart } from "lucide-react";
@@ -5,6 +6,7 @@ import type { Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
 import { useCart } from "@/lib/cart";
 import { cn, getProductImageAlt } from "@/lib/utils";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 export function ProductCard({
   product,
@@ -20,9 +22,12 @@ export function ProductCard({
   showAvailability?: boolean;
 }) {
   const { add, wishlist, toggleWish } = useCart();
+  const [loadHoverImage, setLoadHoverImage] = useState(false);
   const wished = wishlist.includes(product.id);
   const primary = product.images[0];
   const alt = product.images[1] ?? primary;
+  const primarySrc = primary ? getOptimizedCloudinaryUrl(primary, "card") : "";
+  const altSrc = alt !== primary ? getOptimizedCloudinaryUrl(alt, "card") : "";
   const isMug = product.subcategory === "mugs" || product.category === "accessories";
   const isNew = !isComingSoon && !isMug && index < 4;
 
@@ -50,6 +55,11 @@ export function ProductCard({
     >
       {/* Image Container — 3:4 portrait by default, or 1:1 square when specified */}
       <div
+        onPointerEnter={(e) => {
+          if (e.pointerType === "mouse" && alt !== primary) {
+            setLoadHoverImage(true);
+          }
+        }}
         className={cn(
           "relative w-full overflow-hidden bg-neutral-900",
           imageAspect === "square" ? "aspect-square" : "aspect-[3/4]",
@@ -63,23 +73,25 @@ export function ProductCard({
           {primary ? (
             <>
               <img
-                src={primary}
+                src={primarySrc}
                 alt={getProductImageAlt(product, primary, 0, product.images.length)}
                 width={500}
                 height={imageAspect === "square" ? 500 : 667}
                 loading="lazy"
+                decoding="async"
                 className={cn(
                   "absolute inset-0 h-full w-full object-cover object-center img-zoom pointer-events-none",
-                  alt !== primary && "group-hover:opacity-0",
+                  alt !== primary && loadHoverImage && "group-hover:opacity-0",
                 )}
               />
-              {alt !== primary && (
+              {alt !== primary && loadHoverImage && (
                 <img
-                  src={alt}
+                  src={altSrc}
                   alt={getProductImageAlt(product, alt, 1, product.images.length)}
                   width={500}
                   height={imageAspect === "square" ? 500 : 667}
                   loading="lazy"
+                  decoding="async"
                   className="absolute inset-0 h-full w-full object-cover object-center opacity-0 group-hover:opacity-100 img-zoom pointer-events-none"
                 />
               )}

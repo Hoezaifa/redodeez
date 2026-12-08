@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { products as baseProducts, type Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 import {
   getProductOverridesFn,
   saveProductOverrideFn,
@@ -334,8 +335,10 @@ export function ProductsView() {
                     <div className="relative w-16 h-20 shrink-0 rounded-xl overflow-hidden bg-zinc-950 border border-white/10 group-hover:border-primary/40 transition-colors">
                       {product.images[0] ? (
                         <img
-                          src={product.images[0]}
+                          src={getOptimizedCloudinaryUrl(product.images[0], "thumbnail")}
                           alt={product.title}
+                          loading="lazy"
+                          decoding="async"
                           className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
                         />
                       ) : (
@@ -532,7 +535,13 @@ function ProductEditModal({
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl overflow-hidden bg-zinc-900 border border-white/10 shrink-0">
               {product.images[0] ? (
-                <img src={product.images[0]} alt={product.title} className="w-full h-full object-cover" />
+                <img
+                  src={getOptimizedCloudinaryUrl(product.images[0], "thumbnail")}
+                  alt={product.title}
+                  loading="lazy"
+                  decoding="async"
+                  className="w-full h-full object-cover"
+                />
               ) : (
                 <ShoppingBag className="w-5 h-5 m-auto text-zinc-500" />
               )}

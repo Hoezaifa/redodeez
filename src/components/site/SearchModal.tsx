@@ -5,6 +5,7 @@ import { Search, X, ArrowRight, Tag } from "lucide-react";
 import { products, isStorefrontVisibleProduct, type Product } from "@/data/products";
 import { formatPrice } from "@/lib/format";
 import { trackEvent } from "@/lib/analytics";
+import { getOptimizedCloudinaryUrl } from "@/lib/cloudinaryDelivery";
 
 const QUICK_TAGS = ["Hoodies", "Acid Wash", "T-Shirts", "Mugs", "Drop Shoulder", "Tapestries"];
 
@@ -257,8 +258,10 @@ export function SearchModal({ open, onClose }: SearchModalProps) {
                       <div className="h-14 w-12 shrink-0 overflow-hidden rounded bg-zinc-800">
                         {p.images[0] && (
                           <img
-                            src={p.images[0]}
+                            src={getOptimizedCloudinaryUrl(p.images[0], "card")}
                             alt={p.title}
+                            loading="lazy"
+                            decoding="async"
                             className="h-full w-full object-cover img-zoom"
                           />
                         )}
