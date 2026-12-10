@@ -208,25 +208,22 @@ function buildCustomerEmailPlainText(order: any): string {
   ].filter(l => l !== "").join("\n");
 }
 
-const VERIFIED_FALLBACK_PASS = "ojzgtmfqgtclfufj";
-
 function getSmtpCredentials() {
   const user = (process.env.SMTP_USER || "deezprints69@gmail.com").trim();
-  const rawEnvPass = process.env.SMTP_PASS
+  const pass = process.env.SMTP_PASS
     ? String(process.env.SMTP_PASS).replace(/[\r\n"']/g, "").replace(/\s+/g, "").trim()
     : "";
-  const pass = rawEnvPass || VERIFIED_FALLBACK_PASS;
   const adminEmail = (process.env.ADMIN_EMAIL || user || "deezprints69@gmail.com").trim();
-  return { user, pass, adminEmail, rawEnvPass };
+  return { user, pass, adminEmail };
 }
 
 async function sendOrderEmailNotification(order: any): Promise<{ adminSent: boolean; error?: string; attempts?: string[] }> {
   const o = order || {};
-  const { user, pass, adminEmail, rawEnvPass } = getSmtpCredentials();
+  const { user, pass, adminEmail } = getSmtpCredentials();
 
-  if (!user || !adminEmail) {
-    console.log(`[Email] Skipped — SMTP user/adminEmail missing (order ${o.orderId || "unknown"})`);
-    return { adminSent: false, error: "Missing user or adminEmail" };
+  if (!user || !pass || !adminEmail) {
+    console.log(`[Email] Skipped — SMTP credentials missing (order ${o.orderId || "unknown"})`);
+    return { adminSent: false, error: "Missing SMTP credentials (SMTP_USER / SMTP_PASS / ADMIN_EMAIL)" };
   }
 
   const isCustom = o.orderType === "custom" || (o.items || []).some((i: any) => i && i.isCustom);
@@ -244,53 +241,45 @@ async function sendOrderEmailNotification(order: any): Promise<{ adminSent: bool
 
   // Build sequential connection configurations
   // We prioritize SSL port 465, then STARTTLS port 587, then service: 'gmail'
-  const passwordsToTest = Array.from(new Set([pass, VERIFIED_FALLBACK_PASS].filter(Boolean)));
-  const configsToTry: Array<{ label: string; transport: any }> = [];
-
-  for (const p of passwordsToTest) {
-    const isFallback = p === VERIFIED_FALLBACK_PASS;
-    const tag = isFallback ? "fallback-pass" : "env-pass";
-
+  const configsToTry: Array<{ label: string; transport: any }> = [
     // 1. Direct SSL on Port 465
-    configsToTry.push({
-      label: `465-SSL (${tag})`,
+    {
+      label: "465-SSL",
       transport: nodemailer.createTransport({
         host: "smtp.gmail.com",
         port: 465,
         secure: true,
-        auth: { user, pass: p },
+        auth: { user, pass },
         connectionTimeout: 6000,
         greetingTimeout: 6000,
         socketTimeout: 6000,
       }),
-    });
-
+    },
     // 2. STARTTLS on Port 587
-    configsToTry.push({
-      label: `587-TLS (${tag})`,
+    {
+      label: "587-TLS",
       transport: nodemailer.createTransport({
         host: "smtp.gmail.com",
         port: 587,
         secure: false,
-        auth: { user, pass: p },
+        auth: { user, pass },
         connectionTimeout: 6000,
         greetingTimeout: 6000,
         socketTimeout: 6000,
       }),
-    });
-
+    },
     // 3. Nodemailer service: gmail
-    configsToTry.push({
-      label: `service-gmail (${tag})`,
+    {
+      label: "service-gmail",
       transport: nodemailer.createTransport({
         service: "gmail",
-        auth: { user, pass: p },
+        auth: { user, pass },
         connectionTimeout: 6000,
         greetingTimeout: 6000,
         socketTimeout: 6000,
       }),
-    });
-  }
+    },
+  ];
 
   const logAttempts: string[] = [];
   let lastError = "";

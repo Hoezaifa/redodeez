@@ -81,7 +81,7 @@ function getTransporter(): nodemailer.Transporter {
   const port = parseInt(process.env.SMTP_PORT || "465", 10);
   const secure = process.env.SMTP_SECURE !== "false";
   const user = (process.env.SMTP_USER || "deezprints69@gmail.com").trim();
-  const pass = (process.env.SMTP_PASS || "beai viol ixrb zhoq").trim().replace(/[\r\n]/g, "");
+  const pass = (process.env.SMTP_PASS || "").replace(/[\r\n"']/g, "").replace(/\s+/g, "").trim();
 
   _transporter = nodemailer.createTransport({
     host,
@@ -100,7 +100,7 @@ export async function sendContactEmailNotification(
   data: ContactFormData
 ): Promise<boolean> {
   const user = (process.env.SMTP_USER || "deezprints69@gmail.com").trim();
-  const pass = (process.env.SMTP_PASS || "beai viol ixrb zhoq").trim().replace(/[\r\n]/g, "");
+  const pass = (process.env.SMTP_PASS || "").replace(/[\r\n"']/g, "").replace(/\s+/g, "").trim();
   const adminEmail = (process.env.ADMIN_EMAIL || user || "deezprints69@gmail.com").trim();
 
   if (!user || !pass || !adminEmail) {
