@@ -38,6 +38,7 @@ function getArtworkKey(product: Product): string {
 }
 
 const ARTWORK_LABELS: Record<string, string> = {
+  "doctor-doom-hell-answers-doomsday": "Hell Answers Doomsday",
   "dr-doom": "Doctor Doom",
   "doctor-doom-throne": "Doom Throne",
   "doctor-doom-reigns": "Doom Reigns",
@@ -67,6 +68,7 @@ function getArtworkLabel(key: string, sampleProduct: Product): string {
 }
 
 const ARTWORK_ORDER: string[] = [
+  "doctor-doom-hell-answers-doomsday",
   "dooms-visage",
   "cyclopes-x-doomsday",
   "doctor-doom-throne",
@@ -83,6 +85,7 @@ const ARTWORK_ORDER: string[] = [
 ];
 
 const FEATURED_FINISH_OVERRIDE: Record<string, string> = {
+  "doctor-doom-hell-answers-doomsday": "acid-wash",
   "dooms-visage": "drop-shoulder",
   "cyclopes-x-doomsday": "acid-wash",
   "doctor-doom-throne": "acid-wash-hoodies",
