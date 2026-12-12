@@ -17,50 +17,50 @@ function test(name: string, fn: () => void) {
 }
 
 // 1. Fixed preset widths
-test("defines strictly three fixed presets (160, 600, 1200) and allowlists okcxaese only", () => {
+test("defines strictly three fixed presets (160, 600, 1200) and allowlists pmcofbaq only", () => {
   assert.deepEqual(Object.keys(CLOUDINARY_DELIVERY_PRESETS).sort(), ["card", "detail", "thumbnail"]);
   assert.equal(CLOUDINARY_DELIVERY_PRESETS.thumbnail, 160);
   assert.equal(CLOUDINARY_DELIVERY_PRESETS.card, 600);
   assert.equal(CLOUDINARY_DELIVERY_PRESETS.detail, 1200);
-  assert.deepEqual([...ALLOWED_CLOUDINARY_CLOUDS], ["okcxaese"]);
+  assert.deepEqual([...ALLOWED_CLOUDINARY_CLOUDS], ["pmcofbaq"]);
 });
 
-// 2. Main cloud (okcxaese) — all 3 presets & exact benchmarked DOOMSDAY / Carousel / RGBA PNG URLs
-test("transforms okcxaese DOOMSDAY photo across all three presets with separate q_auto/f_auto", () => {
+// 2. Main cloud (pmcofbaq) — all 3 presets & exact benchmarked DOOMSDAY / Carousel / RGBA PNG URLs
+test("transforms pmcofbaq DOOMSDAY photo across all three presets with separate q_auto/f_auto", () => {
   const orig =
-    "https://res.cloudinary.com/okcxaese/image/upload/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg";
+    "https://res.cloudinary.com/pmcofbaq/image/upload/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg";
   assert.equal(
     getOptimizedCloudinaryUrl(orig, "thumbnail"),
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_160/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg",
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_160/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg",
   );
   assert.equal(
     getOptimizedCloudinaryUrl(orig, "card"),
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_600/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg",
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_600/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg",
   );
   assert.equal(
     getOptimizedCloudinaryUrl(orig, "detail"),
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_1200/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg",
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_1200/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg",
   );
 });
 
-test("transforms okcxaese CampaignCarousel PNG and nested folder paths", () => {
+test("transforms pmcofbaq CampaignCarousel PNG and nested folder paths", () => {
   const carousel =
-    "https://res.cloudinary.com/okcxaese/image/upload/v1788958761/deez-prints/covers/sukuna_cursed_drop_shoulder.png";
+    "https://res.cloudinary.com/pmcofbaq/image/upload/v1788958761/deez-prints/covers/sukuna_cursed_drop_shoulder.png";
   const result = getOptimizedCloudinaryUrl(carousel, "detail");
   assert.equal(
     result,
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_1200/q_auto/f_auto/v1788958761/deez-prints/covers/sukuna_cursed_drop_shoulder.png",
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_1200/q_auto/f_auto/v1788958761/deez-prints/covers/sukuna_cursed_drop_shoulder.png",
   );
   assert.ok(!result.includes("f_jpg"), "Must not force JPEG on PNG");
 });
 
-test("transforms okcxaese RGBA alpha-channel PNG without forcing JPEG", () => {
+test("transforms pmcofbaq RGBA alpha-channel PNG without forcing JPEG", () => {
   const alphaPng =
-    "https://res.cloudinary.com/okcxaese/image/upload/v1788970875/deez-prints/covers/sukuna_cursed_drop_shoulder_new.png";
+    "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970875/deez-prints/covers/sukuna_cursed_drop_shoulder_new.png";
   const result = getOptimizedCloudinaryUrl(alphaPng, "card");
   assert.equal(
     result,
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_600/q_auto/f_auto/v1788970875/deez-prints/covers/sukuna_cursed_drop_shoulder_new.png",
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_600/q_auto/f_auto/v1788970875/deez-prints/covers/sukuna_cursed_drop_shoulder_new.png",
   );
   assert.ok(!result.includes("f_jpg"), "Must not force JPEG on transparency-capable PNG");
 });
@@ -75,10 +75,10 @@ test("leaves legacy dsjnjbsgi URLs unchanged across all presets", () => {
 
 // 4. Versionless Cloudinary URL
 test("transforms versionless Cloudinary image/upload URL", () => {
-  const url = "https://res.cloudinary.com/okcxaese/image/upload/deez-prints/acid/sample.jpg";
+  const url = "https://res.cloudinary.com/pmcofbaq/image/upload/deez-prints/acid/sample.jpg";
   assert.equal(
     getOptimizedCloudinaryUrl(url, "card"),
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_600/q_auto/f_auto/deez-prints/acid/sample.jpg",
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_600/q_auto/f_auto/deez-prints/acid/sample.jpg",
   );
 });
 
@@ -104,9 +104,9 @@ test("leaves self-hosted, data URI, blob URI, empty, and external non-Cloudinary
 // 6. Unsupported Cloudinary resource/delivery types or unknown clouds remain unchanged
 test("leaves non-image/upload and unknown-cloud Cloudinary URLs unchanged", () => {
   const unsupported = [
-    "https://res.cloudinary.com/okcxaese/video/upload/v123/clip.mp4",
-    "https://res.cloudinary.com/okcxaese/raw/upload/v123/doc.pdf",
-    "https://res.cloudinary.com/okcxaese/image/fetch/https://example.com/a.jpg",
+    "https://res.cloudinary.com/pmcofbaq/video/upload/v123/clip.mp4",
+    "https://res.cloudinary.com/pmcofbaq/raw/upload/v123/doc.pdf",
+    "https://res.cloudinary.com/pmcofbaq/image/fetch/https://example.com/a.jpg",
     "https://res.cloudinary.com/othercloud/image/upload/v123/foo.jpg",
   ];
   for (const u of unsupported) {
@@ -117,11 +117,11 @@ test("leaves non-image/upload and unknown-cloud Cloudinary URLs unchanged", () =
 // 7. Already-transformed Cloudinary URLs are NOT double-transformed (idempotent)
 test("does not double-transform already-transformed Cloudinary URLs", () => {
   const alreadyOptimized =
-    "https://res.cloudinary.com/okcxaese/image/upload/c_limit,w_600/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg";
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_limit,w_600/q_auto/f_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg";
   const ogTransformed =
-    "https://res.cloudinary.com/okcxaese/image/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg";
+    "https://res.cloudinary.com/pmcofbaq/image/upload/c_fill,w_1200,h_630,g_auto,f_jpg,q_auto/v1795549894/cyclopes-x-doomsday-black-acid-wash-back.jpg";
   const versionlessTransformed =
-    "https://res.cloudinary.com/okcxaese/image/upload/w_800,q_auto/deez-prints/sample.jpg";
+    "https://res.cloudinary.com/pmcofbaq/image/upload/w_800,q_auto/deez-prints/sample.jpg";
 
   assert.equal(getOptimizedCloudinaryUrl(alreadyOptimized, "detail"), alreadyOptimized);
   assert.equal(getOptimizedCloudinaryUrl(ogTransformed, "card"), ogTransformed);
@@ -137,7 +137,7 @@ test("keeps original product URLs untransformed and 65-product visibility cleanu
     `(${prodSrc.slice(pStart + "export const products: Product[] = ".length, pEnd + 2)})`,
   );
 
-  assert.equal(products.length, 354, "All 354 product records preserved");
+  assert.equal(products.length, 355, "All 355 product records preserved");
 
   let transformedInData = 0;
   for (const p of products) {

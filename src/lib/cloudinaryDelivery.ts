@@ -7,7 +7,7 @@
  *
  * Design guarantees:
  * - Only transforms `res.cloudinary.com` `image/upload` URLs on allowlisted clouds
- *   (`okcxaese`). Legacy `dsjnjbsgi` URLs pass through unchanged until ownership
+ *   (`pmcofbaq`). Legacy `dsjnjbsgi` URLs pass through unchanged until ownership
  *   and quota are confirmed.
  * - Preserves cloud name, version, public ID, and original filename.
  * - Never crops, upscales, or flattens transparency (`c_limit` + `q_auto/f_auto`).
@@ -25,7 +25,7 @@ export const CLOUDINARY_DELIVERY_PRESETS: Readonly<Record<CloudinaryDeliveryPres
 };
 
 export const ALLOWED_CLOUDINARY_CLOUDS: ReadonlySet<string> = new Set([
-  "okcxaese",
+  "pmcofbaq",
 ]);
 
 const VERSION_SEGMENT_RE = /^v\d+$/;

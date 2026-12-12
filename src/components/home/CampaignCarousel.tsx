@@ -25,7 +25,7 @@ const SLIDES: CampaignSlide[] = [
     buttonText: "EXPLORE TEES",
     ctaTo: "/collections/$slug",
     ctaParams: { slug: "t-shirts" },
-    image: "https://res.cloudinary.com/okcxaese/image/upload/v1788958599/deez-prints/covers/cupid_vintage_beige.png",
+    image: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788958599/deez-prints/covers/cupid_vintage_beige.png",
     imagePosition: "object-[center_15%]",
   },
   {
@@ -36,7 +36,7 @@ const SLIDES: CampaignSlide[] = [
     buttonText: "SHOP DROP SHOULDER",
     ctaTo: "/collections/$slug",
     ctaParams: { slug: "drop-shoulder" },
-    image: "https://res.cloudinary.com/okcxaese/image/upload/v1788958761/deez-prints/covers/sukuna_cursed_drop_shoulder.png",
+    image: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788958761/deez-prints/covers/sukuna_cursed_drop_shoulder.png",
     imagePosition: "object-[center_15%]",
   },
   {
@@ -47,7 +47,7 @@ const SLIDES: CampaignSlide[] = [
     buttonText: "VIEW ACID WASH",
     ctaTo: "/collections/$slug",
     ctaParams: { slug: "acid-wash" },
-    image: "https://res.cloudinary.com/okcxaese/image/upload/v1788958809/deez-prints/covers/zoro_bushido_acid_wash.png",
+    image: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788958809/deez-prints/covers/zoro_bushido_acid_wash.png",
     imagePosition: "object-[center_15%]",
   },
   {

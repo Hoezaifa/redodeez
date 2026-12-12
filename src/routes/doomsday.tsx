@@ -144,7 +144,7 @@ export const Route = createFileRoute("/doomsday")({
       "Shop Avengers: Doomsday & Doctor Doom graphic T-shirts, vintage acid-wash tees, and fleece hoodies in Pakistan. Featuring Doctor Doom and Cyclops X-Men artwork, DTF printed in Karachi with nationwide delivery.";
     const url = `${SITE_URL}/doomsday`;
     const ogImage =
-      "https://res.cloudinary.com/okcxaese/image/upload/v1795288657/doctor-doom-iron-mask-black-drop-shoulder-back.jpg";
+      "https://res.cloudinary.com/pmcofbaq/image/upload/v1795288657/doctor-doom-iron-mask-black-drop-shoulder-back.jpg";
 
     return {
       meta: [

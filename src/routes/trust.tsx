@@ -117,27 +117,27 @@ const processSteps = [
 const communityPhotos = [
   {
     title: "Zoro Bushido Acid Wash Tee",
-    src: "https://res.cloudinary.com/okcxaese/image/upload/v1788970863/deez-prints/covers/zoro_bushido_acid_wash_new.jpg",
+    src: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970863/deez-prints/covers/zoro_bushido_acid_wash_new.jpg",
   },
   {
     title: "Majin Vegeta Acid Wash Tee",
-    src: "https://res.cloudinary.com/okcxaese/image/upload/v1788970867/deez-prints/covers/majin_vegeta_acid_wash_new.jpg",
+    src: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970867/deez-prints/covers/majin_vegeta_acid_wash_new.jpg",
   },
   {
     title: "Berserk Skull Blade Acid Wash Tee",
-    src: "https://res.cloudinary.com/okcxaese/image/upload/v1788970854/deez-prints/covers/berserk_skull_blade_acid_wash_new.jpg",
+    src: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970854/deez-prints/covers/berserk_skull_blade_acid_wash_new.jpg",
   },
   {
     title: "Cupid Vintage Drop Shoulder Tee",
-    src: "https://res.cloudinary.com/okcxaese/image/upload/v1788970851/deez-prints/covers/cupid_vintage_white_new.jpg",
+    src: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970851/deez-prints/covers/cupid_vintage_white_new.jpg",
   },
   {
     title: "Formula Speed Acid Wash Tee",
-    src: "https://res.cloudinary.com/okcxaese/image/upload/v1788970860/deez-prints/covers/formula_speed_acid_wash_new.jpg",
+    src: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970860/deez-prints/covers/formula_speed_acid_wash_new.jpg",
   },
   {
     title: "Sukuna Cursed Drop Shoulder Tee",
-    src: "https://res.cloudinary.com/okcxaese/image/upload/v1788970875/deez-prints/covers/sukuna_cursed_drop_shoulder_new.png",
+    src: "https://res.cloudinary.com/pmcofbaq/image/upload/v1788970875/deez-prints/covers/sukuna_cursed_drop_shoulder_new.png",
   },
 ];
 
