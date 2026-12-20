@@ -269,6 +269,16 @@ function Checkout() {
     () => lines.some((l) => l.productId.startsWith("mug-") || l.title.toLowerCase().includes("mug")),
     [lines]
   );
+  const hasDoomsdayInCart = useMemo(
+    () =>
+      lines.some((l) =>
+        /doctor doom|dr\.?\s*doom|doomsday|dooms-(?:ascension|visage)|doom['’]s\s+(?:ascension|visage)/i.test(
+          `${l.title} ${l.productId}`
+        )
+      ),
+    [lines]
+  );
+  const isCodAvailable = deliveryLocation === "karachi" && !hasDoomsdayInCart;
 
   useEffect(() => {
     if (hasMugInCart) {
@@ -279,10 +289,10 @@ function Checkout() {
   }, [hasMugInCart]);
 
   useEffect(() => {
-    if (deliveryLocation === "nationwide" && paymentMethod === "cod") {
+    if (!isCodAvailable && paymentMethod === "cod") {
       setPaymentMethod("easypaisa");
     }
-  }, [deliveryLocation, paymentMethod]);
+  }, [isCodAvailable, paymentMethod]);
 
   const hasTrackedCheckoutRef = useRef(false);
 
@@ -331,10 +341,13 @@ function Checkout() {
     if (isSubmittingOrder) return;
     setIsSubmittingOrder(true);
 
+    const effectivePaymentMethod: PaymentMethod =
+      !isCodAvailable && paymentMethod === "cod" ? "easypaisa" : paymentMethod;
+
     const methodTitle =
-      paymentMethod === "bank"
+      effectivePaymentMethod === "bank"
         ? "Bank Transfer (Meezan)"
-        : paymentMethod === "cod"
+        : effectivePaymentMethod === "cod"
         ? "Cash on Delivery"
         : "Easypaisa";
 
@@ -1286,12 +1299,12 @@ function Checkout() {
                   {/* ── Cash on Delivery ── */}
                   <button
                     type="button"
-                    disabled={deliveryLocation === "nationwide"}
+                    disabled={!isCodAvailable}
                     onClick={() => {
-                      if (deliveryLocation === "karachi") setPaymentMethod("cod");
+                      if (isCodAvailable) setPaymentMethod("cod");
                     }}
                     className={`w-full text-left transition-all rounded-xl border ${
-                      deliveryLocation === "nationwide"
+                      !isCodAvailable
                         ? "opacity-60 cursor-not-allowed bg-zinc-900/20 border-white/5"
                         : paymentMethod === "cod"
                         ? "bg-zinc-800/90 border-orange-500 ring-1 ring-orange-500/30 cursor-pointer"
@@ -1306,34 +1319,38 @@ function Checkout() {
                         <div>
                           <div className="flex items-center gap-2">
                             <span className="font-bold text-sm text-white block">Rs. 300 Advance, Rest on Delivery</span>
-                            {deliveryLocation === "karachi" && (
+                            {isCodAvailable && (
                               <span className="text-[10px] font-mono px-1.5 py-0.2 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded font-semibold">
                                 Karachi only
                               </span>
                             )}
                           </div>
-                          <span className={`text-[11px] block mt-0.5 ${deliveryLocation === "nationwide" ? "text-amber-400 font-medium" : "text-zinc-400"}`}>
-                            {deliveryLocation === "karachi" ? "Partial COD — advance required before production" : "Outside Karachi: advance payment required to confirm your order."}
+                          <span className={`text-[11px] block mt-0.5 ${!isCodAvailable ? "text-amber-400 font-medium" : "text-zinc-400"}`}>
+                            {hasDoomsdayInCart
+                              ? "Unavailable for Doomsday collection items — advance payment required via Easypaisa or Bank Transfer."
+                              : deliveryLocation === "karachi"
+                              ? "Partial COD — advance required before production"
+                              : "Outside Karachi: advance payment required to confirm your order."}
                           </span>
                         </div>
                       </div>
                       <div
                         className={`w-4 h-4 rounded-full border shrink-0 flex items-center justify-center transition-colors ${
-                          deliveryLocation === "nationwide"
+                          !isCodAvailable
                             ? "border-zinc-700 bg-zinc-800"
                             : paymentMethod === "cod"
                             ? "border-orange-500 bg-orange-500"
                             : "border-zinc-500"
                         }`}
                       >
-                        {deliveryLocation === "karachi" && paymentMethod === "cod" && (
+                        {isCodAvailable && paymentMethod === "cod" && (
                           <div className="w-1.5 h-1.5 rounded-full bg-white" />
                         )}
                       </div>
                     </div>
 
                     {/* Expanded description */}
-                    {deliveryLocation === "karachi" && paymentMethod === "cod" && (
+                    {isCodAvailable && paymentMethod === "cod" && (
                       <div className="px-4 pb-4 pt-0">
                         <div className="border-t border-white/10 pt-3">
                           <p className="text-xs text-zinc-400 leading-relaxed">
